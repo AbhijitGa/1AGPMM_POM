@@ -1,0 +1,5 @@
+Logged In successfully
+waited for 3 sec
+waited for 3 sec
+data retrieved successfully
+New Fund added successfully.
