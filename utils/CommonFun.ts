@@ -1,19 +1,26 @@
 import{Page} from '@playwright/test';
 import * as XLSX from 'xlsx';
+import path from 'path';
+import { pathToFileURL } from 'url';
+
 
 export class common {
+    // CommonJS:
     static page: Page;
+    static filePath = path.resolve(__dirname, '../meridian-pms (4).html');
+    static fileUrl = pathToFileURL(this.filePath).href;
+
     //test data
     static readonly workbook = XLSX.readFile('TestData.xlsx');
     static readonly sheet1 = this.workbook.Sheets["Login_Data"]
     static readonly data : any[] = XLSX.utils.sheet_to_json(this.sheet1);
     static readonly username =this.data[0].username;
     static readonly password =this.data[0].password;
-    static readonly url =this.data[0].url;
+    //static readonly url =this.data[0].url;
 
     // Openapplication//
     static async openApp(){
-        await this.page.goto(this.url)
+        await this.page.goto(this.fileUrl)
     }
     //*****Login*****/
     static async login(){
