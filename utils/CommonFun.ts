@@ -4,7 +4,7 @@ import * as XLSX from 'xlsx';
 export class common {
     static page: Page;
     //test data
-    static readonly workbook = XLSX.readFile('D:\\TestAutomation\\Playwright\\TestData.xlsx');
+    static readonly workbook = XLSX.readFile('TestData.xlsx');
     static readonly sheet1 = this.workbook.Sheets["Login_Data"]
     static readonly data : any[] = XLSX.utils.sheet_to_json(this.sheet1);
     static readonly username =this.data[0].username;

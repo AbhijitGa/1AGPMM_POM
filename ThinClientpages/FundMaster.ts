@@ -1,4 +1,3 @@
-import { CommonFun } from "../../77Batch_POM/utils/CoomonFun";
 import { expect } from '@playwright/test';
 import { common } from "../utils/CommonFun";
 import * as XLSX from 'xlsx';
